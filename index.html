@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Weekly progress</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd43b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Weekly">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16150f);--ink:light-dark(#1b1a14,#f4f1e4);--soft:light-dark(#5e5b4d,#b5b09c);--line:light-dark(#dedbcd,#3a382c);--top:light-dark(#ffd43b,#3b3207);--empty:light-dark(#fff3bf,#5d5118);--field:light-dark(#fff,#211f17);
+--study:light-dark(#0b8043,#3dbb78);--gym:light-dark(#8e24aa,#c56bdd);--quran:light-dark(#3f51b5,#8b9af0);--read:light-dark(#0e7c86,#45bcc7);--cook:light-dark(#d9480f,#ff8354);--work:light-dark(#0277bd,#4db5ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+header,main{padding:24px max(16px,calc(50vw - 380px))}
+header{background:var(--top);position:sticky;top:-400px;z-index:2;padding-bottom:14px}html{scroll-padding-top:100px}
+h1,h2,p{margin:0}
+h1{font-size:20px;font-weight:800}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between}
+#pct{font-size:clamp(84px,26vw,148px);line-height:1;font-weight:800;letter-spacing:-.04em;margin:18px 0 10px;font-variant-numeric:tabular-nums}
+#bar{display:flex;gap:2px;height:36px}
+#bar i{flex:1;background:var(--empty);transition:background .35s}
+#bar i:first-child{border-radius:8px 0 0 8px}#bar i:last-child{border-radius:0 8px 8px 0}
+#sum{margin-top:12px;font-weight:600}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--field);padding:8px 12px}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:10px;min-height:56px;cursor:pointer;font-weight:800;font-size:19px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:9px;height:9px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 6px 0 2px;color:var(--c);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+summary span:last-child{margin-left:auto;font-size:16px;font-weight:600;color:var(--soft);white-space:nowrap}
+ul{list-style:none;margin:0;padding:0 0 12px}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;min-height:48px}
+li .name{flex:1 1 150px;padding:6px 0;overflow-wrap:anywhere}
+li.done .name{color:var(--soft);text-decoration:line-through}
+.ticks{display:flex;flex-wrap:wrap;justify-content:flex-end}
+.tick{width:44px;height:44px;padding:8px;border:0;background:none;display:grid}
+.tick::before{content:"";border:2px solid var(--c);border-radius:7px;width:28px;height:28px}
+.tick[aria-checked=true]::before{background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/20px no-repeat}
+li.one{flex-wrap:nowrap}
+li.edit{padding:6px 0;gap:8px}li.edit input{flex:1 1 100%}
+.step{display:flex;align-items:center;gap:8px}.step button{width:44px;padding:0}
+li.edit .del{margin-left:auto}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 36px}
+#add{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+#add label{font-size:14px;font-weight:600}#add label:first-child{grid-column:1/-1}
+#add input,#add select{width:100%;font-size:16px;font-weight:400;display:block;margin-top:4px}
+.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.area{display:grid;grid-template-columns:minmax(0,8em) 1fr 3.2em;gap:12px;align-items:center;min-height:40px}
+.area div{height:16px;background:var(--line);border-radius:4px;overflow:hidden}.area b{display:block;height:100%;background:var(--c);transition:width .35s}
+.area span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.note{color:var(--soft);margin:8px 0 14px;max-width:60ch}
+#next,#backup{border-top:1px solid var(--line);margin-top:36px;padding-top:24px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+#toast button{background:none;border-color:currentColor}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header>
+ <div class="top"><h1>Weekly progress</h1><select id="week" aria-label="Week" hidden></select></div>
+ <p id="pct" aria-live="polite">&nbsp;</p>
+ <div id="bar" role="img" aria-label="Progress"></div>
+ <p id="sum">Loading your week…</p>
+</header>
+<main>
+ <section id="start" hidden><h2>Set up your list</h2><p class="note" id="ios" hidden><strong>On iPhone, do this first:</strong> tap Share, then Add to Home Screen, and open the page from its new icon. The icon keeps its own list, separate from Safari.</p><p class="note">Your goals and ticks are saved only in this browser. Load a backup file if you have one, or start with an empty week.</p><div class="tools"><button class="main" id="loadA">Load a backup</button><button id="fresh">Start an empty week</button></div></section>
+ <input type="file" id="file" accept=".json,application/json" hidden>
+ <div id="groups"></div>
+ <div id="body" hidden>
+  <div class="tools">
+   <button id="addBtn" aria-expanded="false">Add a goal</button><button id="editBtn" aria-pressed="false">Edit list</button>
+   <form id="add" hidden>
+    <label>Goal<input id="newT" maxlength="120" autocomplete="off" required></label>
+    <label>Area<select id="newC"></select></label>
+    <label>Times this week<input id="newN" type="number" min="1" max="14" value="1" inputmode="numeric"></label>
+    <button class="main">Add</button>
+   </form>
+  </div>
+  <h2 id="revH">By area</h2><p class="note" id="revN"></p><div id="areas"></div>
+  <section id="next"><h2>Next week</h2><p class="note">This copies your weekly habits with empty ticks and brings along anything unfinished. Best done on Sunday evening, when this week is over.</p><button id="nextBtn"></button></section>
+  <section id="backup"><h2>Backup</h2><p class="note">Everything is saved only in this browser. Save a backup now and then, or use one to move your list to another device. Loading a backup replaces the list on this device.</p><div class="tools"><button id="saveB">Save a backup</button><button id="loadB">Load a backup</button></div></section>
+ </div>
+</main>
+<div id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
+<script>
+// Saves everything in this browser's localStorage. Nothing is sent anywhere.
+{
+const KEY='weekly-progress',subs=new Set();
+const read=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
+const tell=()=>{for(const s of[...subs])if(subs.has(s))s()};
+const write=o=>{localStorage.setItem(KEY,JSON.stringify(o));tell()};
+const change=async f=>{const o=read();f(o);write(o)};
+const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const list=(c,k,v)=>{const o=read(),docs=Object.keys(o).filter(p=>p.startsWith(c+'/')&&(!k||o[p][k]===v)).sort().map(p=>({id:p.slice(c.length+1),data:()=>o[p]}));return{docs,empty:!docs.length,metadata:{fromCache:false}}};
+const watch=(...q)=>(next,err)=>{const s=()=>{let r;try{r=list(...q)}catch(e){subs.delete(s);return err?.(e)}next(r)};subs.add(s);queueMicrotask(()=>subs.has(s)&&s());return()=>subs.delete(s)};
+const doc=p=>({id:p.split('/')[1],set:d=>change(o=>o[p]={...d}),update:d=>change(o=>{if(!o[p])throw Error('missing');o[p]={...o[p],...d}}),delete:()=>change(o=>delete o[p])});
+window.localDB={doc,collection:c=>({doc:i=>doc(c+'/'+(i||Date.now().toString(36)+Math.random().toString(36).slice(2,8))),onSnapshot:watch(c),where:(k,_,v)=>({onSnapshot:watch(c,k,v)})}),
+ dump:()=>JSON.stringify(read(),null,1),
+ restore:t=>{const o=JSON.parse(t);if(!obj(o)||!Object.entries(o).every(([p,v])=>/^items\/[\w-]+$/.test(p)&&obj(v)&&/^\d{4}-\d\d-\d\d$/.test(v.w)||/^weeks\/\d{4}-\d\d-\d\d$/.test(p)&&obj(v)))throw Error('not a backup');write(o)}};
+addEventListener('storage',e=>{if(e.key===KEY||e.key===null)tell()});
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const CATS={study:'Study',quran:'Quran',gym:'Gym',read:'Reading',cook:'Cooking',work:'Work and other'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return key(d)};
+const monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return key(d)};
+const f=d=>day(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const range=w=>f(w)+' to '+f(plus(w,6));
+let db,weeks=[],week='',raw=[],loaded=false,editing=false,stop,timer,picked=false;
+const pend={},queue={},busy={};
+let tt;
+function toast(msg,undo){const t=$('toast'),b=t.lastElementChild;t.firstElementChild.textContent=msg;b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?8000:5000)}
+const fail=()=>toast('That didn’t save. Your browser may be blocking storage or be out of space.');
+async function retry(fn){try{return await fn()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,500+Math.random()*700));return fn()}}
+async function save(id,p){
+ pend[id]={...pend[id],...p};queue[id]={...queue[id],...p};draw();
+ if(busy[id])return;busy[id]=1;
+ try{while(queue[id]){const q=queue[id];delete queue[id];await retry(()=>db.doc('items/'+id).update(q))}}catch{delete queue[id];fail()}
+ delete busy[id];delete pend[id];draw()}
+const num=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v)||0));
+const items=()=>raw.map(x=>{const y={...x,...pend[x.id]};y.n=num(y.n,1,14);y.d=num(y.d,0,y.n);if(!CATS[y.c])y.c='work';return y}).sort((a,b)=>(a.o||0)-(b.o||0)||(a.id<b.id?-1:1));
+function row(x){
+ if(editing)return `<li class="edit"><input id="t-${esc(x.id)}" data-a="name" aria-label="Goal" maxlength="120" value="${esc(x.t)}"><span class="step"><button data-a="less" id="l-${esc(x.id)}" aria-label="Fewer times">−</button><span>${x.n}×</span><button data-a="more" id="m-${esc(x.id)}" aria-label="More times">+</button></span><button class="del" data-a="del" id="x-${esc(x.id)}">Delete</button></li>`;
+ return `<li class="${x.n<2?'one ':''}${x.d>=x.n?'done':''}"><span class="name">${esc(x.t)}</span><span class="ticks">${Array.from({length:x.n},(_,i)=>`<button class="tick" role="checkbox" data-a="tick" data-i="${i}" id="k${i}-${esc(x.id)}" aria-checked="${i<x.d}" aria-label="${esc(x.t)}${x.n>1?`, ${i+1} of ${x.n}`:''}"></button>`).join('')}</span></li>`}
+const seen={};
+function draw(){
+ if(!loaded)return;
+ const all=items(),by={};for(const c in CATS)by[c]=all.filter(x=>x.c===c);
+ const tot=all.reduce((s,x)=>s+x.n,0),done=all.reduce((s,x)=>s+x.d,0),pct=tot?Math.floor(done/tot*100):0;
+ $('pct').textContent=pct+'%';
+ const segs=[];for(const c in CATS)for(const x of by[c])for(let i=0;i<x.d;i++)segs.push(c);
+ const bar=$('bar');while(bar.childElementCount>tot)bar.lastChild.remove();while(bar.childElementCount<tot)bar.append(document.createElement('i'));
+ bar.style.gap=tot>60?'1px':'2px';
+ [...bar.children].forEach((e,i)=>e.style.background=segs[i]?`var(--${segs[i]})`:'');
+ bar.setAttribute('aria-label',`${done} of ${tot} ticks done`);
+ const left=Math.round((day(plus(week,6))-day(key(new Date())))/864e5)+1,over=left<1;
+ $('sum').textContent=!tot?'Nothing on the list yet. Add your first goal below.':`${done} of ${tot} ticks done`+(done===tot?'. The whole week is complete!':over?'. This week is over.':left>7?'':left===1?'. Today is the last day.':`. ${left} days left, today included.`);
+ const g=$('groups');
+ for(const c in CATS){let e=$('g-'+c);
+  if(!e){g.insertAdjacentHTML('beforeend',`<details open id="g-${c}" style="--c:var(--${c})"><summary><span>${CATS[c]}</span><span></span></summary><ul></ul></details>`);e=$('g-'+c)}
+  e.hidden=!by[c].length;e.querySelector('summary span:last-child').textContent=by[c].reduce((s,x)=>s+x.d,0)+' of '+by[c].reduce((s,x)=>s+x.n,0);
+  const ul=e.lastElementChild,ids=by[c].map(x=>x.id);
+  for(const li of[...ul.children])if(!ids.includes(li.dataset.id))li.remove();
+  by[c].forEach((x,i)=>{const h=row(x);let li=[...ul.children].find(l=>l.dataset.id===x.id);
+   if(!li||seen[x.id]!==h){const a=document.activeElement,fid=li?.contains(a)?a.id:'';
+    if(!(fid&&a.dataset.a==='name'&&editing)){const t=document.createElement('template');t.innerHTML=h;const n=t.content.firstElementChild;n.dataset.id=x.id;li?li.replaceWith(n):ul.append(n);li=n;seen[x.id]=h;if(fid)$(fid)?.focus()}}
+   if(ul.children[i]!==li)ul.insertBefore(li,ul.children[i]||null)})}
+ const rows=Object.keys(CATS).filter(c=>by[c].length).map(c=>{const n=by[c].reduce((s,x)=>s+x.n,0),d=by[c].reduce((s,x)=>s+x.d,0);return{c,p:Math.floor(d/n*100),m:n-d}}).sort((a,b)=>a.p-b.p||b.m-a.m);
+ $('areas').innerHTML=rows.map(r=>`<div class="area" style="--c:var(--${r.c})"><span>${CATS[r.c]}</span><div><b style="width:${r.p}%"></b></div><span>${r.p}%</span></div>`).join('');
+ $('revH').textContent=over?'How the week went':'By area';
+ const low=rows.filter(r=>r.p===rows[0].p&&r.p<100).map(r=>CATS[r.c]),best=rows.at(-1);
+ $('revN').textContent=!rows.length?'':!low.length?'Every area is finished.':over?`Most room to improve: ${low.join(', ')}.`+(best.p>rows[0].p?` Strongest: ${CATS[best.c]}.`:''):'The area with the most left to do is at the top.';
+ $('body').hidden=false;
+ const last=weeks.at(-1);$('next').hidden=week!==last;
+ if(last)$('nextBtn').textContent='Start '+range(newWeek());
+}
+const newWeek=()=>{const n=plus(weeks.at(-1),7),m=monday();return n<m?m:n};
+function show(w){
+ if(w===week&&stop)return;stop?.();week=w;raw=[];loaded=false;$('week').value=w;wait();
+ stop=db.collection('items').where('w','==',w).onSnapshot(s=>{raw=s.docs.map(d=>({...d.data(),id:d.id}));if(s.metadata.fromCache&&!raw.length)return;if(!s.metadata.fromCache)clearTimeout(timer);loaded=true;draw()},dead)}
+const wait=()=>{clearTimeout(timer);timer=setTimeout(()=>{loaded?toast('Can’t reach your saved ticks. This may be out of date.'):$('sum').textContent='Can’t reach your saved list yet. Still trying…'},10000)};
+const dead=()=>{clearTimeout(timer);loaded?toast('The connection was lost. Reopen the page to keep ticking.'):$('sum').textContent='Your list can’t be loaded. Check that your browser allows this site to save data, then reload.'};
+$('newC').innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('week').onchange=e=>{picked=true;show(e.target.value)};
+$('groups').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const x=items().find(i=>i.id===b.closest('li').dataset.id);if(!x)return;const a=b.dataset.a;
+ if(a==='tick')save(x.id,{d:+b.dataset.i<x.d?x.d-1:x.d+1});
+ if(a==='less'&&x.n>1)save(x.id,{n:x.n-1,d:Math.min(x.d,x.n-1)});
+ if(a==='more'&&x.n<14)save(x.id,{n:x.n+1});
+ if(a==='del'){const{id,...data}=x;retry(()=>db.doc('items/'+id).delete()).then(()=>toast('Deleted “'+x.t+'”.',()=>retry(()=>db.doc('items/'+id).set(data)).catch(fail)),fail)}};
+$('groups').onchange=e=>{if(e.target.dataset.a!=='name')return;const v=e.target.value.trim(),id=e.target.closest('li').dataset.id;if(v)save(id,{t:v});else{e.target.value=items().find(i=>i.id===id)?.t||''}};
+$('editBtn').onclick=e=>{editing=!editing;e.target.textContent=editing?'Done editing':'Edit list';e.target.setAttribute('aria-pressed',editing);draw()};
+const openAdd=o=>{$('add').hidden=!o;$('addBtn').setAttribute('aria-expanded',o)};
+$('addBtn').onclick=()=>{openAdd($('add').hidden);if(!$('add').hidden)$('newT').focus()};
+$('add').onsubmit=async e=>{e.preventDefault();const t=$('newT').value.trim();if(!t||!week)return;const n=num($('newN').value,1,14);
+ try{const ref=db.collection('items').doc();await retry(()=>ref.set({w:week,c:$('newC').value,t,n,d:0,o:Date.now(),r:n>1}));$('newT').value='';$('newN').value=1;toast('Added “'+t+'”.')}catch{fail()}};
+$('nextBtn').onclick=async e=>{const b=e.target,w=newWeek();b.disabled=true;
+ const made=items().filter(x=>x.r||x.d<x.n).map(x=>({p:'items/'+w+'_'+x.id.replace(/^\d{4}-\d\d-\d\d_/,''),v:{w,c:x.c,t:x.t,n:x.r?x.n:x.n-x.d,d:0,o:x.o||0,r:!!x.r}}));
+ const old=week;
+ try{for(const m of made)await retry(()=>db.doc(m.p).set(m.v));await retry(()=>db.doc('weeks/'+w).set({start:w}));picked=true;show(w);scrollTo(0,0);
+  toast('Your new week is ready.',async()=>{try{await retry(()=>db.doc('weeks/'+w).delete());for(const m of made)await retry(()=>db.doc(m.p).delete());show(old)}catch{fail()}})}catch{fail()}
+ b.disabled=false};
+const stick=()=>$("bar").parentElement.style.top=(12-$("bar").offsetTop)+"px";stick();addEventListener("resize",stick);document.fonts?.ready.then(stick);
+$('ios').hidden=!(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone);
+$('loadA').onclick=$('loadB').onclick=()=>$('file').click();
+$('fresh').onclick=()=>{const w=monday();db.doc('weeks/'+w).set({start:w}).catch(fail)};
+$('saveB').onclick=async()=>{const file=new File([db.dump()],'weekly-progress-'+key(new Date())+'.json',{type:'application/json'});
+ if(navigator.standalone&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')toast('The backup couldn’t be saved.')}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const old=db.dump();try{db.restore(await f.text());toast('Backup loaded.',()=>db.restore(old))}catch{toast('That file isn’t a backup from this page.')}};
+const hot=null;
+hot?.snapshot?.(()=>({t:$('newT').value,c:$('newC').value,n:$('newN').value,o:!$('add').hidden}));
+const back=d=>{if(d?.o){$('newT').value=d.t;$('newC').value=d.c;$('newN').value=d.n;openAdd(true)}};
+hot?.ready?hot.ready(back):back(hot?.data);
+(async()=>{wait();db=window.localDB;if(!db)return dead();
+ db.collection('weeks').onSnapshot(s=>{if(s.metadata.fromCache&&s.empty)return;weeks=s.docs.map(d=>d.id).sort();
+  if(!weeks.length){clearTimeout(timer);stop?.();stop=null;week='';loaded=false;$('groups').replaceChildren();for(const k in seen)delete seen[k];$('body').hidden=true;$('week').hidden=true;$('bar').replaceChildren();$('pct').textContent='0%';$('sum').textContent='No week has been set up yet.';$('start').hidden=false;return}$('start').hidden=true;
+  const sel=$('week');sel.innerHTML=weeks.slice().reverse().map(w=>`<option value="${esc(w)}">${esc(range(w))}</option>`).join('');sel.hidden=false;
+  const m=monday(),want=picked&&weeks.includes(week)?week:weeks.includes(m)?m:weeks.at(-1);
+  if(want!==week||!stop)show(want);else{sel.value=week;draw()}},dead)})();
+}
+</script></body></html>
